@@ -15,6 +15,15 @@ Claude drives the checks and prepares commands, but two steps are the user's —
 
 Everything else — detecting state, generating the exact command, verifying the connection — Claude does.
 
+## Installed as a plugin? MCP is already bundled
+
+This skill ships as a plugin with a bundled `.mcp.json` declaring **both** servers — `figma-console` (stdio via `npx -y figma-console-mcp@latest`) and the official `figma` HTTP server. When the plugin is installed (Claude Code **or** Cowork), the client auto-registers both — **no `claude mcp add` needed**. Two things still apply:
+
+- Set the env var **`FIGMA_PERSONAL_ACCESS_TOKEN`** (`figd_…`) so the Console server authenticates. In Cowork/Claude Desktop set it in the app's MCP/environment settings; in a shell set `export FIGMA_PERSONAL_ACCESS_TOKEN=figd_…` before launch. Claude never handles this value.
+- The official `figma` server prompts an **OAuth** sign-in on first use — the user approves it in the client.
+
+So on a plugin install, **skip Step A** below (server registration is automatic) — you still need **Step 0** (Node.js, for the npx-based Console server), **Step B** (import + run the Desktop Bridge plugin in Figma Desktop), and **Step C** (verify). Step A stays for manual (non-plugin) Claude Code setups.
+
 ## Preflight (Claude runs this first)
 
 1. Check the MCP server is registered and connected:

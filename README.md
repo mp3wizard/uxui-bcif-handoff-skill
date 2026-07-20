@@ -8,14 +8,32 @@ Skill นี้เปลี่ยนคำถาม "งานเสร็จแ
 
 ---
 
+## ติดตั้ง
+
+Plugin นี้ลงได้ทั้ง **Claude Code** และ **Claude Cowork** — layout เดียวกัน มี MCP bundle มาให้ในตัว (`.mcp.json` ประกาศทั้ง `figma-console` + official `figma`) ตอน install client จะ auto-register ทั้งคู่ **ไม่ต้องรัน `claude mcp add` เอง**
+
+**Claude Code (ทุกเครื่อง sync จาก GitHub):**
+```bash
+claude plugin marketplace add mp3wizard/uxui-bcif-handoff-skill
+claude plugin install uxui-bcif-handoff@uxui-bcif-handoff-skill
+```
+
+**Claude Cowork:** เพิ่ม marketplace `mp3wizard/uxui-bcif-handoff-skill` แล้วติดตั้ง plugin `uxui-bcif-handoff` — MCP ทั้งสองตัวถูก config ให้อัตโนมัติจาก bundle
+
+หลังติดตั้งต้องทำเพิ่ม 2 อย่าง (ครั้งเดียว):
+- ตั้ง env var **`FIGMA_PERSONAL_ACCESS_TOKEN`** (`figd_…`) ให้ Console server auth ได้ — Cowork/Claude Desktop ตั้งใน MCP/environment settings ของแอป
+- ตัว official `figma` จะ **OAuth** ให้ sign-in ครั้งแรก + import Desktop Bridge plugin ใน Figma Desktop (ดู setup ref)
+
+---
+
 ## Prerequisites
 
-ต้องมี MCP สองตัวรันอยู่พร้อมกันในเซสชัน:
+ต้องมี MCP สองตัวรันอยู่พร้อมกันในเซสชัน (plugin bundle มาให้แล้ว — auto-register ตอน install):
 
 1. **Figma Console MCP bridge** — ต้องเชื่อมต่ออยู่ (ตรวจด้วย `figma_get_status`) ใช้สำหรับ lint, audit, a11y และการอ่าน/เขียน annotation **จำเป็นบังคับ** เพราะ official Figma MCP ยังเขียน native annotation ไม่ได้
 2. **Official Figma MCP** — ใช้สำหรับ map ไฟล์, discovery token/component, design context, screenshot และ dry-run export asset
 
-**ยังไม่ได้ติดตั้ง Console MCP?** ไม่ต้องเซ็ตเอง — skill มี **Phase 0 preflight** ที่ตรวจให้อัตโนมัติ ถ้าไม่พบจะพา setup ทีละ step (ดู [references/setup-figma-console-mcp.md](references/setup-figma-console-mcp.md)) — Claude เตรียมคำสั่งให้ เหลือแค่ 2 step ที่ต้องทำเอง: ใส่ PAT (`figd_`) ตอน register server และ import plugin ใน Figma Desktop
+**ยังไม่ได้ติดตั้ง Console MCP?** ถ้าลงเป็น plugin มันมาให้อัตโนมัติแล้ว (แค่ตั้ง PAT env + import Desktop Bridge plugin) ถ้าเป็น manual setup — skill มี **Phase 0 preflight** ตรวจให้อัตโนมัติ ถ้าไม่พบจะพา setup ทีละ step (ดู [setup-figma-console-mcp.md](skills/uxui-bcif-handoff/references/setup-figma-console-mcp.md))
 
 ถ้า bridge หลุด: รอ ~15 วินาที (auto-reconnect) → `figma_diagnose` / `figma_reconnect` → ถ้ายังไม่ติดให้ designer re-import plugin manifest
 
@@ -51,10 +69,10 @@ Hand-off จะถือว่าเสร็จสมบูรณ์ก็ต�
 
 ## Reference files
 
-- [references/setup-figma-console-mcp.md](references/setup-figma-console-mcp.md) — วิธีติดตั้ง Figma Console MCP (Phase 0) เมื่อยังไม่มี bridge
-- [references/handoff-checklist.md](references/handoff-checklist.md) — checklist ที่ต้อง follow (ภาษาไทย, 8 section, tag `[ต้องผ่าน]` / `[ควรทำ]`)
-- [references/feellab-behaviors.md](references/feellab-behaviors.md) — 29 เทคนิค Feel Lab → template annotation ภาษาอังกฤษพร้อมค่าจริง
-- [references/annotation-playbook.md](references/annotation-playbook.md) — call sequence ของ Console MCP สำหรับเขียน/verify annotation
+- [references/setup-figma-console-mcp.md](skills/uxui-bcif-handoff/references/setup-figma-console-mcp.md) — วิธีติดตั้ง Figma Console MCP (Phase 0) เมื่อยังไม่มี bridge
+- [references/handoff-checklist.md](skills/uxui-bcif-handoff/references/handoff-checklist.md) — checklist ที่ต้อง follow (ภาษาไทย, 8 section, tag `[ต้องผ่าน]` / `[ควรทำ]`)
+- [references/feellab-behaviors.md](skills/uxui-bcif-handoff/references/feellab-behaviors.md) — 29 เทคนิค Feel Lab → template annotation ภาษาอังกฤษพร้อมค่าจริง
+- [references/annotation-playbook.md](skills/uxui-bcif-handoff/references/annotation-playbook.md) — call sequence ของ Console MCP สำหรับเขียน/verify annotation
 
 ---
 
