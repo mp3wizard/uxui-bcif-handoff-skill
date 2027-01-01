@@ -21,7 +21,7 @@ claude plugin install uxui-bcif-handoff@uxui-bcif-handoff-skill
 **Claude Cowork:** เพิ่ม marketplace `mp3wizard/uxui-bcif-handoff-skill` แล้วติดตั้ง plugin `uxui-bcif-handoff` — MCP ทั้งสองตัวถูก config ให้อัตโนมัติจาก bundle
 
 หลังติดตั้งต้องทำเพิ่ม 2 อย่าง (ครั้งเดียว):
-- ตั้ง env var **`FIGMA_PERSONAL_ACCESS_TOKEN`** (`figd_…`) ให้ Console server auth ได้ — Cowork/Claude Desktop ตั้งใน MCP/environment settings ของแอป
+- ตั้ง env var **`FIGMA_ACCESS_TOKEN`** (`figd_…`) ให้ Console server auth ได้ — Cowork/Claude Desktop ตั้งใน MCP/environment settings ของแอป
 - ตัว official `figma` จะ **OAuth** ให้ sign-in ครั้งแรก + import Desktop Bridge plugin ใน Figma Desktop (ดู setup ref)
 
 ---

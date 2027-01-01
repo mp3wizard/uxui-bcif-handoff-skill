@@ -17,9 +17,9 @@ Everything else — detecting state, generating the exact command, verifying the
 
 ## Installed as a plugin? MCP is already bundled
 
-This skill ships as a plugin with a bundled `.mcp.json` declaring **both** servers — `figma-console` (stdio via `npx -y figma-console-mcp@latest`) and the official `figma` HTTP server. When the plugin is installed (Claude Code **or** Cowork), the client auto-registers both — **no `claude mcp add` needed**. Two things still apply:
+This skill ships as a plugin with a bundled `.mcp.json` declaring **both** servers — `figma-console` (stdio via `npx -y @mp3wizard/figma-console-mcp@latest`) and the official `figma` HTTP server. When the plugin is installed (Claude Code **or** Cowork), the client auto-registers both — **no `claude mcp add` needed**. Two things still apply:
 
-- Set the env var **`FIGMA_PERSONAL_ACCESS_TOKEN`** (`figd_…`) so the Console server authenticates. In Cowork/Claude Desktop set it in the app's MCP/environment settings; in a shell set `export FIGMA_PERSONAL_ACCESS_TOKEN=figd_…` before launch. Claude never handles this value.
+- Set the env var **`FIGMA_ACCESS_TOKEN`** (`figd_…`) so the Console server authenticates. In Cowork/Claude Desktop set it in the app's MCP/environment settings; in a shell set `export FIGMA_ACCESS_TOKEN=figd_…` before launch. Claude never handles this value.
 - The official `figma` server prompts an **OAuth** sign-in on first use — the user approves it in the client.
 
 So on a plugin install, **skip Step A** below (server registration is automatic) — you still need **Step 0** (Node.js, for the npx-based Console server), **Step B** (import + run the Desktop Bridge plugin in Figma Desktop), and **Step C** (verify). Step A stays for manual (non-plugin) Claude Code setups.
@@ -55,14 +55,15 @@ node --version && npx --version
 The server runs via NPX; no global install of the server itself. Claude hands the user this command to run in their terminal (the user substitutes their own `figd_` token — do NOT ask them to paste it into chat):
 
 ```bash
-claude mcp add figma-console -- \
-  env FIGMA_PERSONAL_ACCESS_TOKEN=figd_YOUR_TOKEN_HERE \
-  npx -y figma-console-mcp@latest
+claude mcp add figma-console \
+  -e FIGMA_ACCESS_TOKEN=figd_YOUR_TOKEN_HERE \
+  -- npx -y @mp3wizard/figma-console-mcp@latest
 ```
 
 Notes:
 - Create a PAT: Figma → Settings → Security → Personal access tokens (starts `figd_`).
 - Alternative: run `/mcp` in an interactive Claude Code session and add it through the UI.
+- Keep the command exactly `npx -y @mp3wizard/figma-console-mcp@latest` and pass the token with `-e`. If the plugin is also installed, Claude Code then recognises both entries as the same server and starts it once.
 - After adding, the user restarts the session (or reconnects MCP) so the `figma_*` tools load.
 - First launch of the server auto-creates the plugin files at `~/.figma-console-mcp/plugin/` — needed for Step B.
 
@@ -94,7 +95,7 @@ Call `figma_get_status`. Green → tell the user setup is done and continue to P
 | Figma Desktop app | https://www.figma.com/downloads/ |
 | Personal Access Token (`figd_`) | Figma → Settings → Security → Personal access tokens |
 | Node.js ≥ 18 (gives `npx`) | nvm / nodejs.org / `brew install node` — check `node --version` (Step 0) |
-| Console MCP server | `claude mcp add figma-console … npx -y figma-console-mcp@latest` |
+| Console MCP server | `claude mcp add figma-console … npx -y @mp3wizard/figma-console-mcp@latest` |
 | Desktop Bridge plugin | Import `~/.figma-console-mcp/plugin/manifest.json`, then run it |
 
-Source & full docs: https://github.com/southleft/figma-console-mcp · https://docs.figma-console-mcp.southleft.com/setup
+Package: https://github.com/mp3wizard/figma-console-mcp (fork) · Upstream source & docs: https://github.com/southleft/figma-console-mcp · https://docs.figma-console-mcp.southleft.com/setup
