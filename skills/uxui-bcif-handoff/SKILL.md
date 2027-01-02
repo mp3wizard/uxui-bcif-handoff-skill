@@ -46,10 +46,10 @@ Follow the routing codified in the `figma-mcp-router` skill (read it first if lo
 
 The `logic`-annotation pass (Phase 4) needs **Figma Console MCP** — the official Figma MCP cannot write native Dev Mode annotations yet. Verify it before anything else:
 
-1. Check the server: `claude mcp list | grep -i figma-console` → look for `✔ Connected`.
-2. Check the bridge: call `figma_get_status` → expect `Local · ready`.
+1. Call `figma_get_status` → expect `Local · ready`.
+2. Only if that tool is missing and this is Claude Code: run `claude mcp list | grep -i figma-console`. The command does not read Claude Desktop's config, so in Desktop/Cowork an empty result does not mean the server is missing.
 
-If both pass → go to Phase 1. If either fails → load [references/setup-figma-console-mcp.md](references/setup-figma-console-mcp.md) and walk the user through setup, then re-verify with `figma_get_status`. When this skill is installed as a **plugin** (Claude Code or Cowork), both MCP servers are auto-registered from the bundled `.mcp.json` — so setup reduces to setting the `FIGMA_ACCESS_TOKEN` env var, the official-`figma` OAuth sign-in, and importing/running the Desktop Bridge plugin in Figma Desktop (no `claude mcp add`). Do **not** start the audit until the bridge is green — the two credential/GUI steps (PAT entry, plugin import) are the user's; Claude prepares the commands and verifies. Audit-only phases (2–3) can run on Official alone, but a hand-off is never GO without annotations, so fix this first.
+If `figma_get_status` is ready → go to Phase 1. Otherwise → load [references/setup-figma-console-mcp.md](references/setup-figma-console-mcp.md) and walk the user through setup, then re-verify with `figma_get_status`. The **plugin** bundles only the official `figma` server (OAuth sign-in on first use); the user registers Figma Console MCP once, separately, and then imports/runs the Desktop Bridge plugin in Figma Desktop. Do **not** start the audit until the bridge is green — the two credential/GUI steps (PAT entry, plugin import) are the user's; Claude prepares the commands and verifies. Audit-only phases (2–3) can run on Official alone, but a hand-off is never GO without annotations, so fix this first.
 
 ### Phase 1 — Connect & scope
 
