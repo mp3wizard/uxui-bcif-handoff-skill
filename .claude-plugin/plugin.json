@@ -1,7 +1,7 @@
 {
   "name": "uxui-bcif-handoff",
   "description": "Agentic designer hand-off auditor for Figma — audits a file against the BCIF must-follow checklist, verifies assets, and writes English logic-category behavior annotations (loading, motion, gesture, feedback per The Feel Lab's 29 techniques) for devs. Reports GO/NO-GO in Thai.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "author": {
     "name": "mp3wizard",
     "email": "mp3wizard@gmail.com"

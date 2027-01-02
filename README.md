@@ -10,7 +10,7 @@ Skill นี้เปลี่ยนคำถาม "งานเสร็จแ
 
 ## ติดตั้ง
 
-Plugin นี้ลงได้ทั้ง **Claude Code** และ **Claude Cowork** — layout เดียวกัน มี MCP bundle มาให้ในตัว (`.mcp.json` ประกาศทั้ง `figma-console` + official `figma`) ตอน install client จะ auto-register ทั้งคู่ **ไม่ต้องรัน `claude mcp add` เอง**
+Plugin นี้ลงได้ทั้ง **Claude Code** และ **Claude Cowork** — layout เดียวกัน bundle มาให้เฉพาะ official `figma` ส่วน **Figma Console MCP ต้องติดตั้งเองครั้งเดียว** เพราะ Claude Desktop ไม่ส่งค่า token ให้ MCP ที่มากับ plugin และก่อนเวอร์ชัน 1.1.2 ตัวที่มากับ plugin จะเปิดซ้ำกับตัวที่ตั้งไว้แล้ว
 
 **Claude Code (ทุกเครื่อง sync จาก GitHub):**
 ```bash
@@ -18,22 +18,22 @@ claude plugin marketplace add mp3wizard/uxui-bcif-handoff-skill
 claude plugin install uxui-bcif-handoff@uxui-bcif-handoff-skill
 ```
 
-**Claude Cowork:** เพิ่ม marketplace `mp3wizard/uxui-bcif-handoff-skill` แล้วติดตั้ง plugin `uxui-bcif-handoff` — MCP ทั้งสองตัวถูก config ให้อัตโนมัติจาก bundle
+**Claude Cowork:** เพิ่ม marketplace `mp3wizard/uxui-bcif-handoff-skill` แล้วติดตั้ง plugin `uxui-bcif-handoff` — ได้ official `figma` จาก bundle
 
 หลังติดตั้งต้องทำเพิ่ม 2 อย่าง (ครั้งเดียว):
-- ตั้ง env var **`FIGMA_ACCESS_TOKEN`** (`figd_…`) ให้ Console server auth ได้ — Cowork/Claude Desktop ตั้งใน MCP/environment settings ของแอป
+- ติดตั้ง **Figma Console MCP** พร้อม token `FIGMA_ACCESS_TOKEN` (`figd_…`) ตาม [Step A](skills/uxui-bcif-handoff/references/setup-figma-console-mcp.md) — ถ้ามีอยู่แล้ว ข้ามได้
 - ตัว official `figma` จะ **OAuth** ให้ sign-in ครั้งแรก + import Desktop Bridge plugin ใน Figma Desktop (ดู setup ref)
 
 ---
 
 ## Prerequisites
 
-ต้องมี MCP สองตัวรันอยู่พร้อมกันในเซสชัน (plugin bundle มาให้แล้ว — auto-register ตอน install):
+ต้องมี MCP สองตัวรันอยู่พร้อมกันในเซสชัน (plugin bundle มาให้เฉพาะ official `figma`):
 
 1. **Figma Console MCP bridge** — ต้องเชื่อมต่ออยู่ (ตรวจด้วย `figma_get_status`) ใช้สำหรับ lint, audit, a11y และการอ่าน/เขียน annotation **จำเป็นบังคับ** เพราะ official Figma MCP ยังเขียน native annotation ไม่ได้
 2. **Official Figma MCP** — ใช้สำหรับ map ไฟล์, discovery token/component, design context, screenshot และ dry-run export asset
 
-**ยังไม่ได้ติดตั้ง Console MCP?** ถ้าลงเป็น plugin มันมาให้อัตโนมัติแล้ว (แค่ตั้ง PAT env + import Desktop Bridge plugin) ถ้าเป็น manual setup — skill มี **Phase 0 preflight** ตรวจให้อัตโนมัติ ถ้าไม่พบจะพา setup ทีละ step (ดู [setup-figma-console-mcp.md](skills/uxui-bcif-handoff/references/setup-figma-console-mcp.md))
+**ยังไม่ได้ติดตั้ง Console MCP?** plugin ไม่ได้ติดตั้งให้ แต่ skill มี **Phase 0 preflight** ตรวจให้อัตโนมัติ ถ้าไม่พบจะพา setup ทีละ step (ดู [setup-figma-console-mcp.md](skills/uxui-bcif-handoff/references/setup-figma-console-mcp.md))
 
 ถ้า bridge หลุด: รอ ~15 วินาที (auto-reconnect) → `figma_diagnose` / `figma_reconnect` → ถ้ายังไม่ติดให้ designer re-import plugin manifest
 
